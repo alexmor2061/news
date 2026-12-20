@@ -1,0 +1,29 @@
+<!-- templates/home.html -->
+ {% extends "base.html" %}
+
+ <html>
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}Home{% endblock title %}</title>
+
+</head>
+<body>
+    <main>
+        {% block content %}
+        {% if user.is_authenticated %}
+        <p>Hi {{ user.username }}! You are {{ user.age }} tears old.</p>
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submin">Log out</button>
+        </form>
+        {% else %}
+        <p>You are not logged in</p>>
+        <a href="{% url 'login'%}">Log In</a> :
+        <a href="{% url 'signup'%}">Sign Up</a>
+        {% endif %}
+        {% endblock content %}
+    </main>
+
+</body>
+
+ </html>
